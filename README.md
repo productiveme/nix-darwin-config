@@ -1,6 +1,50 @@
 # Nix-Darwin Configuration
 
-This flake configuration replaces all your Homebrew packages with Nix and configures your shell environment based on your dotfiles.
+This flake configuration replaces all your Homebrew packages with Nix and configures your shell environment declaratively using Nix flakes.
+
+## Prerequisites
+
+Before using this configuration, you need to install Nix with flakes support. We recommend using the **Determinate Nix Installer** (from Determinate Systems) which provides the smoothest experience and includes flakes support by default.
+
+### Installing Nix
+
+**Recommended: Determinate Nix Installer**
+
+Install Nix with a single command:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+```
+
+This installer:
+- Enables Nix flakes by default
+- Provides a clean uninstaller (`/nix/nix-installer uninstall`)
+- Works on macOS (Apple Silicon & Intel), Linux, and WSL
+- Includes the nix-daemon for multi-user installations
+
+**Alternative: Official Nix Installer**
+
+If you prefer the official installer:
+
+```bash
+sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install)
+```
+
+Then enable flakes by adding to `~/.config/nix/nix.conf` (create if needed):
+
+```
+experimental-features = nix-command flakes
+```
+
+**Verify Installation**
+
+After installing, open a new terminal and verify:
+
+```bash
+nix --version
+```
+
+You should see Nix version information (2.19.0 or higher recommended for best flakes support).
 
 ## What's Configured
 
